@@ -11,7 +11,6 @@ namespace lve {
 struct PipelineConfigInfo {
   VkViewport viewport;
   VkRect2D scissor;
-  VkPipelineViewportStateCreateInfo viewportInfo;
   VkPipelineInputAssemblyStateCreateInfo inputAssemblyInfo;
   VkPipelineRasterizationStateCreateInfo rasterizationInfo;
   VkPipelineMultisampleStateCreateInfo multisampleInfo;
@@ -22,6 +21,7 @@ struct PipelineConfigInfo {
   VkRenderPass renderPass = nullptr;
   uint32_t subpass = 0;
 };
+
 class LvePipeline {
 
 public:
@@ -32,6 +32,8 @@ public:
 
   LvePipeline(const LvePipeline &) = delete;
   void operator=(const LvePipeline &) = delete;
+
+  void bind(VkCommandBuffer commandBuffer);
 
   static PipelineConfigInfo defaultPipelineConfigInfo(uint32_t width,
                                                       uint32_t height);
