@@ -1,10 +1,22 @@
-CFLAGS = -std=c++23 -O2
+CFLAGS = -std=c++17 -O2
 LDFLAGS = -lglfw -lvulkan -ldl -lpthread -lX11 -lXxf86vm -lXrandr -lXi
 
-a.out: *.cpp *.hpp
-	g++ $(CFLAGS) -o a.out *.cpp $(LDFLAGS)
+GLSLC = glslc
+
+vertSources = $(shell find ./shaders -type f -name "*.vert")
+vertObjFiles = $(patsubst %.vert, %.vert.spv, $(vertSources))
+fragSources = $(shell find ./shaders -type f -name "*.frag")
+fragObjFiles = $(patsubst %.frag, %.frag.spv, $(fragSources))
 
 .PHONY: test clean
+
+TARGET = a.out
+$(TARGET): $(vertObjFiles) $(fragObjFiles)
+$(TARGET): *.cpp *.hpp
+	g++ $(CFLAGS) -o $(TARGET) *.cpp $(LDFLAGS)
+
+%.spv: %
+	${GLSLC} $< -o $@
 
 test: a.out
 	./a.out
